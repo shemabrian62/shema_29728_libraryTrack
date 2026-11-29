@@ -28,3 +28,26 @@
 | **WAITING_QUEUE**| queue_id | Unique ID for the queue entry | Yes | Yes (PK) |
 | | isbn | Links to BOOK | Yes | No (FK) |
 | | member_id | Links to MEMBER | Yes | No (FK) |
+
+---
+
+## Phase IV Additions
+
+### Foreign-Key Decision Table
+| Foreign key name | Child table | Parent table | Rule chosen | Why this rule |
+|---|---|---|---|---|
+| fk_book_author | BOOK | AUTHOR | ON DELETE SET NULL | If an author is deleted, we keep the book but set the author to NULL. |
+| fk_book_publisher | BOOK | PUBLISHER | ON DELETE SET NULL | If a publisher closes, the book stays in the library. |
+| fk_borrow_member | BORROW_RECORD | MEMBER | ON DELETE CASCADE | If a member is deleted, their borrowing history is also deleted. |
+| fk_borrow_book | BORROW_RECORD | BOOK | ON DELETE CASCADE | If a book is removed, all records of it being borrowed are removed. |
+| fk_fine_borrow | FINE | BORROW_RECORD | NO ACTION | We never want to delete a borrow record if a fine is attached to it. |
+| fk_wait_member | WAITING_QUEUE | MEMBER | ON DELETE CASCADE | If a member is deleted, they are removed from all waiting queues. |
+| fk_wait_book | WAITING_QUEUE | BOOK | ON DELETE CASCADE | If a book is deleted, it is removed from all waiting queues. |
+
+### Key Updates in Oracle
+Oracle does not support `ON UPDATE CASCADE`. If a primary key needs to change, it must be handled by the application or via a stored procedure. In our design, we use surrogate identity keys (`author_id`, `member_id`, etc.) which never change, so this is not an issue.
+
+### Row Counts Validation (Task 10)
+- Staging rows: 4
+- BOOK rows: 4
+- Orphan books: 0
