@@ -1,4 +1,4 @@
-s-- Student Name: Shema Brian
+-- Student Name: Shema Brian
 -- Student ID: 29728
 -- Group: C
 -- Project Name: Smart Library Book Borrowing and Fine Tracking System
