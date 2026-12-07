@@ -1,7 +1,8 @@
 # Smart Library Book Borrowing and Fine Tracking System for a Rwandan Community Library
+
 ## Final Project Links
 - **Live Innovation Dashboard Code:** [innovation/app.py](innovation/app.py)
-- **Innovation Dashboard Screenshot:** [screenshots/07_innovation_dashboard.png](screenshots/07_innovation_dashboard.png)
+- **Innovation Dashboard Screenshot:** [screenshots/07_innovation_dashboard.PNG](screenshots/07_innovation_dashboard.PNG)
 - **Final Presentation:** [docs/presentation/GrpC_29728_Shema_LibraryTrack_presentation.pptx](docs/presentation/GrpC_29728_Shema_LibraryTrack_presentation.pptx)
 - **Data Pipeline Diagram:** [docs/pipeline/data_pipeline.png](docs/pipeline/data_pipeline.png)
 
